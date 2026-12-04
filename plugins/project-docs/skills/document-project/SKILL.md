@@ -49,7 +49,18 @@ Done when every decision in the code has a record with a rejected alternative, a
 
 ### 5. Evidence
 
-Write a **test matrix** with the user (case, variant, expected result), one row per behaviour the doc claims. Each row becomes a **shot list** entry: file name `Tnn_<slug>.png` (or `.pdf` for sample output) in `docs/documentation_assets/`, what to show, where in the system. Hand the shot list over and stop. On resume, check every listed file exists; report the missing ones and stop again.
+Write a **test matrix** with the user (case, variant, expected result), one row per behaviour the doc claims. Explain each row in one sentence: what the evidence must make visible and why that proves the claim. Drop a row whose proof needs disproportionate test data or cannot be seen in output, and mark the claim "belegt (Code)" with the code reference instead.
+
+Then plan the **shot list**: the smallest set of shots that covers every row. One shot may prove several rows; the matrix gets a "Nachweis" column naming the file(s) per row. Name files `Tnn_<slug>.png` (`.pdf` for multi-page sample output) in `docs/documentation_assets/`; say per shot what to show, where in the system, and which crop is enough. Setup screenshots are optional, only for unusual UI elements.
+
+Hand the shot list over, note the handover time in the session file, and stop. **Intake** on resume:
+
+1. Collect every image newer than the handover time from the user's screenshot folder (Windows Snipping Tool: `%USERPROFILE%\Pictures\Screenshots`) plus any images pasted into the chat.
+2. View each one and match it to its row by content.
+3. Present a table: source file → target name → rows proven → what is visible, flagging shots that show too much, too little, or something unexpected.
+4. After the user confirms, copy them into `docs/documentation_assets/` under the target names and tick the rows.
+
+Check each shot against the expected result, including totals and values that merely look plausible.
 
 When a case fails during capture, the doc waits: diagnose and fix the bug first (instrument the layout or code to see what actually renders), let the user verify and commit the fix, then record it as a decision record and mark the affected rows for retake.
 
@@ -60,7 +71,7 @@ Done when every shot-list file exists.
 Pick one and state the reason in one line; the user confirms:
 
 - **md**: default.
-- **html**: more than ~5 images, side-by-side comparisons, diagrams needing layout, or collapsible deep dives. Standalone: start from [html-template.html](references/html-template.html), embed images as base64.
+- **html**: more than ~5 images, side-by-side comparisons, diagrams needing layout, or collapsible deep dives. Standalone: start from [html-template.html](references/html-template.html), embed images as base64, and embed PDF evidence as a base64 download link with one sentence on what to check per page.
 - **pdf**: only on request, always rendered from the html: `msedge --headless --disable-gpu --print-to-pdf="<out.pdf>" "<file:///…/Dokumentation.html>"`.
 
 ### 7. Draft
