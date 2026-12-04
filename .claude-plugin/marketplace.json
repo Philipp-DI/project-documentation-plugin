@@ -1,0 +1,13 @@
+{
+  "name": "personal-plugins",
+  "owner": { "name": "Philipp Steinmann" },
+  "description": "Personal Claude Code plugins.",
+  "plugins": [
+    {
+      "name": "project-docs",
+      "source": "./plugins/project-docs",
+      "description": "Interactive, why-focused project documentation (/document-project).",
+      "category": "productivity"
+    }
+  ]
+}
