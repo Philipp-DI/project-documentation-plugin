@@ -1,6 +1,6 @@
 {
   "name": "project-docs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Interactive, why-focused project documentation: verify the code, interview the author, gather evidence, draft md/html/pdf.",
   "author": { "name": "Philipp Steinmann" }
 }

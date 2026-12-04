@@ -51,6 +51,8 @@ Done when every decision in the code has a record with a rejected alternative, a
 
 Write a **test matrix** with the user (case, variant, expected result), one row per behaviour the doc claims. Each row becomes a **shot list** entry: file name `Tnn_<slug>.png` (or `.pdf` for sample output) in `docs/documentation_assets/`, what to show, where in the system. Hand the shot list over and stop. On resume, check every listed file exists; report the missing ones and stop again.
 
+When a case fails during capture, the doc waits: diagnose and fix the bug first (instrument the layout or code to see what actually renders), let the user verify and commit the fix, then record it as a decision record and mark the affected rows for retake.
+
 Done when every shot-list file exists.
 
 ### 6. Format
